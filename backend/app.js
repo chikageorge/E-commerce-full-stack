@@ -1,7 +1,8 @@
+require("dotenv").config();
+require("./db");
 const express = require("express");
 const PORT = process.env.PORT || 5000;
 const app = express();
-require("./db");
 const productRoute = require("./routes/product");
 const authRoute = require("./routes/auth");
 const path = require("path");
@@ -19,6 +20,12 @@ app.use((req, res, next) => {
 
   next();
 });
+
+app.get("/", (req, res) => {
+  res.send("✅ Backend is running! Use /api/v1/... to access APIs.");
+});
+
+
 /************ ROUTES *************/
 app.use("/api/v1/", productRoute);
 app.use("/api/v1/user", authRoute);
